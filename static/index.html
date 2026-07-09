@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous AI Agent Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="logo-text">
+                    <h1>AutoDoc<span>Agent</span></h1>
+                    <p>Multi-step Autonomous Document Architect</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-dot idle" id="system-status-dot"></span>
+                <span class="status-text" id="system-status-text">System Idle</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Prompt input & Suggestion Section -->
+            <section class="control-panel card">
+                <h2>What document would you like to build?</h2>
+                <p class="section-desc">Provide details, assumptions, or objectives. The agent will formulate a step-by-step plan, research each step, and synthesize a structured .docx file.</p>
+                
+                <form id="agent-form">
+                    <div class="textarea-wrapper">
+                        <textarea id="request-input" placeholder="E.g., Write a comprehensive marketing launch strategy for our new CloudSync app. Specify target audience, 3-month rollout timeline, pricing assumptions, and marketing channels..." required rows="4"></textarea>
+                        <button type="submit" id="submit-btn" title="Run Agent">
+                            <span class="btn-text">Generate</span>
+                            <span class="btn-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="suggestions">
+                    <span class="suggestion-label">Suggestions:</span>
+                    <div class="suggestion-chips">
+                        <button class="chip" data-request="Write a standard meeting minutes document for a Q3 planning meeting. It should have attendees, key discussion points on budget and hiring, and action items.">Q3 Meeting Minutes</button>
+                        <button class="chip" data-request="We need a strategy document to launch our new 'CloudSync' product, but I'm not sure what the target audience should be or the pricing model. Can you decide on reasonable assumptions for a SaaS product, outline the marketing plan, define the audience, and give me a 3-month rollout roadmap?">SaaS Launch Strategy</button>
+                        <button class="chip" data-request="Create an incident post-mortem document for a 2-hour database outage. Detail the timeline, root cause analysis (connection pool exhaustion), and immediate plus long-term remediation actions.">Incident Post-Mortem</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Execution Workspace -->
+            <div class="workspace-grid">
+                <!-- Plan execution & timeline -->
+                <section class="execution-panel card" id="execution-card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Execution Log & Plan</h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="execution-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="status-banner" id="status-banner">
+                        <span class="spinner" id="banner-spinner"></span>
+                        <p id="status-banner-text">Formulating execution plan...</p>
+                    </div>
+
+                    <div class="execution-timeline" id="timeline">
+                        <!-- Dynamic step cards go here -->
+                    </div>
+                </section>
+
+                <!-- Document preview & download -->
+                <section class="preview-panel card" id="preview-card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Document Preview</h2>
+                        <a href="#" id="download-btn" class="download-btn disabled" download>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            <span>Download Word File</span>
+                        </a>
+                    </div>
+                    
+                    <div class="document-preview-container" id="doc-preview">
+                        <!-- Structured document representation goes here -->
+                        <div class="preview-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <p>Document preview will appear once the agent synthesizes all step results.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
